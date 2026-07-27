@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grama Niladhari Data Management System</title>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-landmark sidebar-logo"></i>
+                <div class="sidebar-title">Grama Niladhari<br><span style="font-size:12px; font-weight:500; color:var(--text-secondary);">Data Management</span></div>
+            </div>
+            
+            <nav style="flex:1;">
+                <ul class="sidebar-menu">
+                    <li>
+                        <div class="menu-item active" data-view="dashboard" onclick="navigate('dashboard')">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu-item" data-view="vasamas" onclick="navigate('vasamas')">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Divisions</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu-item" data-view="search" onclick="navigate('search')">
+                            <i class="fas fa-users"></i>
+                            <span>Search People</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="menu-item" data-view="settings" onclick="navigate('settings')">
+                            <i class="fas fa-cogs"></i>
+                            <span>Data Manager</span>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container">
+                    <span>Dark Theme</span>
+                    <label class="theme-switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div style="font-size:11px; text-align:center; color:var(--text-secondary); font-weight:500; border-top: 1px solid var(--border-color); padding-top:10px;">
+                    Created By Web App By RH - 2026
+                </div>
+            </div>
+        </aside>
+        
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            <div id="view-content-area">
+                <!-- App JS will dynamically inject view HTML here -->
+            </div>
+        </main>
+        
+    </div>
+    
+    <!-- FORM MODAL OVERLAY -->
+    <div id="modal-overlay" class="modal-overlay" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title" class="modal-title">New Entry</h3>
+                <button type="button" class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <form id="modal-form" onsubmit="handleFormSubmit(event)">
+                <div id="modal-form-body" class="form-grid">
+                    <!-- Form fields generated dynamically in app.js -->
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:12px; border-top:1px solid var(--border-color); padding-top:16px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()"><i class="fas fa-times"></i> Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="notification-container" class="notification-container"></div>
+    
+    <!-- SheetJS (xlsx.js) Library -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    
+    <!-- Core Application Logic -->
+    <script src="app.js?v=2"></script>
+</body>
+</html>
